@@ -248,7 +248,7 @@ PAIN_SIGNALS = [
     {
         "name":        "sin_web",
         "description": "No tiene sitio web propio",
-        "message":     "No encontramos sitio web propio. El 87% de los clientes buscan servicios online antes de llamar. Sin web, son invisibles para la mayoría de sus clientes potenciales.",
+        "message":     "No encontramos sitio web propio. Un estudio de Press Ganey (2021, EE. UU., sector salud) halló que más del 65% de los consumidores usa buscadores para elegir un proveedor nuevo. Sin web, es más difícil que lo encuentren.",
         "web_proposal": True,
         "check": lambda t, u: not u and t is None,
     },
@@ -274,7 +274,7 @@ PAIN_SIGNALS = [
     {
         "name":        "web_desactualizada",
         "description": "Sitio web sin propuesta de valor clara (StoryBrand)",
-        "message":     "Su sitio web no comunica claramente qué problema resuelve ni por qué elegirlos. Los visitantes se van en 8 segundos si no ven la propuesta de valor de inmediato.",
+        "message":     "Su sitio web no comunica claramente qué problema resuelve ni por qué elegirlos. Investigaciones como las de Lindgaard (2006) y Google Research (2012) muestran que los visitantes se forman una primera impresión de un sitio en 50 milisegundos o menos.",
         "web_proposal": True,
         "check": lambda t, u: bool(u) and (
             t is not None and len(t) < 3000 and
@@ -284,7 +284,7 @@ PAIN_SIGNALS = [
     {
         "name":        "sin_reseñas_gestionadas",
         "description": "Sin sistema de gestión de reseñas online",
-        "message":     "No gestionan activamente sus reseñas online. El 93% de los consumidores lee reseñas antes de elegir un proveedor. Un sistema automático puede duplicar su calificación en 60 días.",
+        "message":     "No gestionan activamente sus reseñas online. Según BrightLocal (Local Consumer Review Survey 2026), el 97% de los consumidores lee reseñas de negocios locales. Un sistema automático de solicitud de reseñas ayuda a mantener su reputación al día.",
         "web_proposal": True,
         "check": lambda t, u: bool(u) and not any(
             w in (t or "") for w in ["google","reseña","opinión","valoración","review","calificación"]
@@ -312,7 +312,7 @@ def run_diagnostic(url_sitio: str) -> dict:
     return {
         "name":         "procesos_manuales",
         "description":  "Procesos operativos no automatizados",
-        "message":      "Sus procesos de atención, seguimiento y marketing dependen de tareas manuales que consumen tiempo y generan errores. La automatización IA puede recuperar 15+ horas semanales.",
+        "message":      "Sus procesos de atención, seguimiento y marketing dependen de tareas manuales que consumen tiempo y generan errores. Según el Anatomy of Work Index de Asana (2021), cerca del 60% de la jornada de los trabajadores del conocimiento se va en «trabajo sobre el trabajo» (reuniones, seguimiento, tareas duplicadas); automatizar parte de eso libera tiempo para lo que genera ingresos.",
         "web_proposal": False,
     }
 
@@ -1496,7 +1496,8 @@ def create_draft_for_lead(data: dict) -> dict:
     elif not pain_msg:
         pain_msg = (
             "Sus procesos de atención, seguimiento y marketing dependen de "
-            "tareas manuales. La automatización IA puede recuperar 15+ horas semanales."
+            "tareas manuales. "
+            "Según el Anatomy of Work Index de Asana (2021), cerca del 60% de la jornada de los trabajadores del conocimiento se va en «trabajo sobre el trabajo» (reuniones, seguimiento, tareas duplicadas); automatizar parte de eso libera tiempo para lo que genera ingresos."
         )
 
     # Firma y configuración
@@ -1504,7 +1505,7 @@ def create_draft_for_lead(data: dict) -> dict:
     AGENCY_NAME  = "IDEUSS — Agencia IA y Automatización"
     BOOKING_URL  = "https://www.ideuss.com/agendar-reuniones/"
     BRIEF_URL    = "https://www.ideuss.com/brief-sitio-web/"
-    MARIA_URL    = "https://wa.me/573158451170170"
+    MARIA_URL    = "https://wa.me/573158451170"
     SENDER_EMAIL = "ventas@ideuss.com"
     SENDER_PHONE = "(57)(315)8451170"
 
@@ -1622,6 +1623,9 @@ border-radius:8px;text-decoration:none;font-weight:bold;display:inline-block;fon
 ✉️ {SENDER_EMAIL}<br>
 🌐 www.IDEUSS.com | www.AutoPrint365.com
 </p>
+
+<p style="font-size:11px;color:#888;margin-top:16px">Recibe este mensaje porque su dato de contacto empresarial proviene de fuentes públicas o comerciales de información de negocios. Si no desea recibir más correos de {AGENCY_NAME}, responda con la palabra <strong>BAJA</strong> y retiraremos sus datos de nuestra lista de contacto de inmediato. Tratamiento de datos conforme a la Ley 1581 de 2012. Responsable: IDEUSS LLC, {SENDER_EMAIL}.</p>
+
 </body></html>"""
 
     # Crear borrador via Gmail API (google_api.py no disponible en intake-api)
